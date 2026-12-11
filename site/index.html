@@ -10,7 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.lsim [data-p]{cursor:pointer}.lsim [data-p]:focus{outline:none}.lsim [data-p].on>*:not([fill="transparent"]):not([stroke="transparent"]){stroke:var(--bad);stroke-width:3.5}.lsim [data-p]:focus-visible>*:not([fill="transparent"]):not([stroke="transparent"]){stroke:var(--blue)}.lsim .lbl{display:none;pointer-events:none}.lsim.showlbl .lbl{display:inline}
+</style>
 <title>Forscher-Insel</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +21,7 @@
 /* Layout: ein Schulheft – liniertes Papier, Tintenblau, Sonnengelb als einziger Akzent. Kind: Lernpfad. Eltern: Übersicht. */
 :root{
   --paper:#F3F6FA; --card:#FFFFFF; --ink:#16304F; --muted:#5B6C82; --line:#CBD8E8;
-  --blue:#1D55C4; --blue-soft:#DDE7FA; --water:#8EBAF2; --berry:#8E3B8A; --wood:#EDC49A; --wood-line:#9A6A3A; --cube-f:#F4C542; --cube-t:#FCE49C; --cube-s:#D49A12; --sun:#F2B705; --sun-soft:#FFF2C4;
+  --blue:#1D55C4; --blue-soft:#DDE7FA; --water:#8EBAF2; --berry:#8E3B8A; --lila:#5B4BB7; --wood:#EDC49A; --wood-line:#9A6A3A; --cube-f:#F4C542; --cube-t:#FCE49C; --cube-s:#D49A12; --sun:#F2B705; --sun-soft:#FFF2C4;
   --ok:#2C8A57; --ok-soft:#DDF2E5; --bad:#C0453A; --bad-soft:#FBE3E0;
   --f-hand:'Playwrite DE Grund', 'Andika', cursive;
   --f-body:'Andika', 'Segoe UI', system-ui, sans-serif;
@@ -28,11 +29,11 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#0E1625; --card:#152038; --ink:#E5ECF6; --muted:#97A7BC; --line:#2A3B57;
-  --blue:#86AEFF; --blue-soft:#1C2D4D; --water:#3366B3; --berry:#D58BD0; --wood:#B98552; --wood-line:#5E3B1A; --cube-f:#C99A22; --cube-t:#E3C05C; --cube-s:#8E6508; --sun:#F5C842; --sun-soft:#3A3115;
+  --blue:#86AEFF; --blue-soft:#1C2D4D; --water:#3366B3; --berry:#D58BD0; --lila:#A99BFF; --wood:#B98552; --wood-line:#5E3B1A; --cube-f:#C99A22; --cube-t:#E3C05C; --cube-s:#8E6508; --sun:#F5C842; --sun-soft:#3A3115;
   --ok:#62C690; --ok-soft:#173527; --bad:#F2867B; --bad-soft:#3E1F1C; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0E1625; --card:#152038; --ink:#E5ECF6; --muted:#97A7BC; --line:#2A3B57;
-  --blue:#86AEFF; --blue-soft:#1C2D4D; --water:#3366B3; --berry:#D58BD0; --wood:#B98552; --wood-line:#5E3B1A; --cube-f:#C99A22; --cube-t:#E3C05C; --cube-s:#8E6508; --sun:#F5C842; --sun-soft:#3A3115;
+  --blue:#86AEFF; --blue-soft:#1C2D4D; --water:#3366B3; --berry:#D58BD0; --lila:#A99BFF; --wood:#B98552; --wood-line:#5E3B1A; --cube-f:#C99A22; --cube-t:#E3C05C; --cube-s:#8E6508; --sun:#F5C842; --sun-soft:#3A3115;
   --ok:#62C690; --ok-soft:#173527; --bad:#F2867B; --bad-soft:#3E1F1C; color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -165,6 +166,25 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:18px;border:2px soli
 .kotext{background:var(--blue-soft);border-radius:10px;padding:10px 12px;margin:8px 0 0;font-size:15.5px;line-height:1.6}
 .sim{background:var(--paper);border-radius:12px;padding:10px;text-align:center}
 .sim svg{max-width:100%;height:auto}
+.coins{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.coin{border-radius:50%;width:54px;height:54px;border:2px solid var(--ink);font-weight:700;font-size:13px;color:#1b2a3a;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.coin.copper{background:#E0A27A}.coin.gold{background:#F2CF5B}.coin.euro{background:radial-gradient(circle,#F2CF5B 0 52%,#C9CED6 53%)}.coin.note{border-radius:6px;width:70px;height:44px;background:#A8C8F0}
+.coin.mini{width:34px;height:34px;font-size:10px;border-width:1.5px}.coin.mini.note{width:44px;height:28px}
+.tray{min-height:48px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:6px;margin:6px 0}
+.gb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.gb3>div{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px;text-align:center}.gb3>div>span{display:block;font-size:12px}.gb3 b{font-size:clamp(15px,4.4vw,21px);white-space:nowrap}
+.kom{color:var(--bad);font-size:1.25em}.unit{color:var(--blue)}.warn{color:var(--bad)}
+.stw{border-collapse:collapse;margin:8px auto;font-size:30px;font-variant-numeric:tabular-nums}.stw th{font-size:15px;color:var(--muted);padding:0 14px}.stw td{width:58px;text-align:center;padding:0 4px;position:relative}
+.stw tr.neu td{font-size:18px;color:var(--bad);height:24px}.stw td.alt{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:3px}
+.stw tr.sub td{border-bottom:3px solid var(--ink)}.stw .op{position:absolute;left:-14px}.stw tr.res td{font-weight:700;color:var(--blue)}.stw td.hi{background:var(--sun-soft)}
+.shelfh{font-size:14px;margin:6px 0 2px;color:var(--muted)}
+.shelf{display:flex;flex-wrap:wrap;gap:7px 3px;justify-content:center;align-content:flex-start;padding:0 4px;margin-bottom:8px;background:repeating-linear-gradient(to bottom,transparent 0 86px,var(--wood-line) 86px 93px)}
+.spine{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;line-height:1;height:86px;width:22px;padding:4px 0;border:1.5px solid var(--ink);border-radius:3px;color:var(--ink);overflow:hidden;white-space:nowrap}
+.spine.on{outline:3px solid var(--sun);outline-offset:1px;transform:rotate(180deg) translateY(6px)}
+.bst{font-size:44px;font-weight:700;margin:6px 0;letter-spacing:.02em}.bst-b,.c-b{color:var(--blue)}.bst-k,.c-k{color:#D2691E}.bst-v,.c-v{color:var(--ok)}
+.bst-lab{font-weight:700;margin-right:6px}.bst-lab.k{color:#D2691E}.bst-lab.v{color:var(--ok)}.stp .btn{padding:4px 14px;margin:0 2px}
+.evb{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;min-width:74px}
+.evb.on{border-color:var(--blue);background:var(--blue-soft);font-weight:700}.evi{font-size:34px;line-height:1.1}
+.ort.on text{font-weight:700;fill:var(--blue)}.ort:focus,.ort:focus-visible{outline:none}.ort:focus-visible text{text-decoration:underline}
 .simctl{display:flex;flex-direction:column;gap:6px;align-items:center;font-size:16px;margin-top:6px}
 .simctl input{width:min(320px,100%);accent-color:var(--blue)}
 .simcap{margin-top:8px;font-size:16px;min-height:2.6em}
@@ -685,13 +705,100 @@ taps:{
 };
 function initSims(root){ root.querySelectorAll('[data-sim]').forEach(el=>{ const s=SIM[el.dataset.sim]; if(s) s.init(el); }); }
 
+/* ---------- Religion: Simulationen ---------- */
+const BIBEL_AT=[['1. Mose','tora'],['2. Mose','tora'],['3. Mose','tora'],['4. Mose','tora'],['5. Mose','tora'],['Josua','gesch'],['Richter','gesch'],['Rut','gesch'],['1. Samuel','gesch'],['2. Samuel','gesch'],['1. Könige','gesch'],['2. Könige','gesch'],['1. Chronik','gesch'],['2. Chronik','gesch'],['Esra','gesch'],['Nehemia','gesch'],['Ester','gesch'],['Hiob','lied'],['Psalmen','lied'],['Sprüche','lied'],['Prediger','lied'],['Hoheslied','lied'],['Jesaja','proph'],['Jeremia','proph'],['Klagelieder','proph'],['Ezechiel','proph'],['Daniel','proph'],['Hosea','proph'],['Joel','proph'],['Amos','proph'],['Obadja','proph'],['Jona','proph'],['Micha','proph'],['Nahum','proph'],['Habakuk','proph'],['Zefanja','proph'],['Haggai','proph'],['Sacharja','proph'],['Maleachi','proph']];
+const BIBEL_NT=[['Matthäus','evang'],['Markus','evang'],['Lukas','evang'],['Johannes','evang'],['Apostelgeschichte','apg'],['Römer','brief'],['1. Korinther','brief'],['2. Korinther','brief'],['Galater','brief'],['Epheser','brief'],['Philipper','brief'],['Kolosser','brief'],['1. Thessalonicher','brief'],['2. Thessalonicher','brief'],['1. Timotheus','brief'],['2. Timotheus','brief'],['Titus','brief'],['Philemon','brief'],['Hebräer','brief'],['Jakobus','brief'],['1. Petrus','brief'],['2. Petrus','brief'],['1. Johannes','brief'],['2. Johannes','brief'],['3. Johannes','brief'],['Judas','brief'],['Offenbarung','offb']];
+const BIBEL_KAT={tora:['Die fünf Bücher Mose – die Tora','var(--sun-soft)'],gesch:['Geschichtsbücher – Geschichten vom Volk Israel','var(--wood)'],lied:['Lieder und Weisheit – z. B. die Psalmen','var(--ok-soft)'],proph:['Propheten – sie sagen den Menschen, was Gott will','var(--blue-soft)'],
+  evang:['Evangelien – das Leben von Jesus','var(--bad-soft)'],apg:['Apostelgeschichte – die ersten Christen','var(--wood)'],brief:['Briefe – z. B. von Paulus an die ersten Gemeinden','var(--water)'],offb:['Offenbarung – ein prophetisches Buch','var(--sun-soft)']};
+Object.assign(SIM, {
+bibelregal:{
+ html:()=>{ const sp=(b,t)=>`<button class="spine" data-b="${b[0]}" data-k="${b[1]}" data-t="${t}" style="background:${BIBEL_KAT[b[1]][1]}">${b[0]}</button>`;
+  return `<div class="shelfh">Altes Testament · <b>39</b> Bücher</div><div class="shelf">${BIBEL_AT.map(b=>sp(b,'AT')).join('')}</div>
+   <div class="shelfh">Neues Testament · <b>27</b> Bücher</div><div class="shelf">${BIBEL_NT.map(b=>sp(b,'NT')).join('')}</div>
+   <div class="simcap">39 + 27 = <b>66 Bücher</b>. Tippe auf ein Buch!</div>`; },
+ init(el){ const cap=el.querySelector('.simcap');
+  el.querySelectorAll('.spine').forEach(b=>b.onclick=()=>{ el.querySelectorAll('.spine').forEach(x=>x.classList.toggle('on',x===b));
+   cap.innerHTML=`<b>${b.dataset.b}</b> · ${b.dataset.t==='AT'?'Altes':'Neues'} Testament<br>${BIBEL_KAT[b.dataset.k][0]}`; speak(b.dataset.b); }); }
+},
+zeitleiste:{
+ html:()=>`<svg viewBox="0 0 560 135" width="560" role="img" aria-label="Zeitleiste der Entstehung der Bibel">
+   <defs><marker id="zl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+   <line x1="15" y1="90" x2="545" y2="90" stroke="var(--ink)" stroke-width="3" marker-end="url(#zl-a)"/>
+   <line x1="330" y1="78" x2="330" y2="102" stroke="var(--ink)" stroke-width="5"/>
+   <text x="330" y="124" font-size="18" text-anchor="middle" fill="var(--ink)" font-weight="700">0</text>
+   <text x="15" y="124" font-size="17" fill="var(--muted)">v. Chr.</text><text x="545" y="124" font-size="17" text-anchor="end" fill="var(--muted)">n. Chr.</text>
+   <g class="zst"></g><circle class="zdot" r="9" cy="90" fill="var(--sun)" stroke="var(--ink)" stroke-width="2"/></svg>
+  <div class="simcap"></div>
+  <div class="row" style="justify-content:center"><button class="btn ghost" data-d="-1">‹ Zurück</button><span class="zn muted">1 / 7</span><button class="btn" data-d="1">Weiter ›</button></div>`,
+ init(el){
+  const S=[[60,'💬','ca. 1700–1000 v. Chr.','Die Menschen erzählen die Geschichten von Gott <b>mündlich</b> weiter – von einer Generation an die andere.'],
+   [150,'✒️','ca. 900–600 v. Chr.','Die Menschen haben eine <b>Schrift</b>. Die Erzählungen werden auf <b>Hebräisch aufgeschrieben</b>.'],
+   [225,'📜','danach','Die Schriften werden in Büchern <b>gesammelt</b>. Als Erstes die fünf Bücher Mose: die <b>Tora</b>. Das ist die Bibel der Juden.'],
+   [330,'⭐','Jahr 0','<b>Jesus wird geboren.</b> Ab hier zählen wir die Jahre „nach Christus“ (n. Chr.).'],
+   [395,'✉️','ca. 30–100 n. Chr.','Die ersten <b>Christen</b> schreiben über Jesus: die <b>Evangelien</b> und <b>Briefe</b>, auf Griechisch.'],
+   [430,'📖','danach','Altes Testament + Neues Testament = die <b>christliche Bibel</b>.'],
+   [510,'🖨️','vor ca. 500 Jahren','<b>Martin Luther</b> übersetzt die Bibel ins <b>Deutsche</b>. Mit dem <b>Buchdruck</b> können viele Menschen eine Bibel haben.']];
+  const g=el.querySelector('.zst'), dot=el.querySelector('.zdot'), cap=el.querySelector('.simcap'), n=el.querySelector('.zn'); let i=0;
+  g.innerHTML=S.map((s,k)=>`<g data-z="${k}"><text x="${s[0]}" y="${k%2?74:38}" font-size="32" text-anchor="middle">${s[1]}</text><line x1="${s[0]}" y1="84" x2="${s[0]}" y2="96" stroke="var(--ink)" stroke-width="2"/></g>`).join('');
+  function upd(){ const s=S[i]; dot.setAttribute('cx',s[0]); cap.innerHTML=`<span class="muted">${s[2]}</span><br>${s[3]}`; n.textContent=(i+1)+' / '+S.length;
+   g.querySelectorAll('[data-z]').forEach(x=>x.setAttribute('opacity',+x.dataset.z<=i?1:.25)); }
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ i=Math.max(0,Math.min(S.length-1,i+ +b.dataset.d)); upd(); }); upd(); }
+},
+bibelstelle:{
+ html:()=>`<div class="row" style="justify-content:center">${[['Joh','Johannes'],['Mt','Matthäus'],['Mk','Markus'],['Lk','Lukas'],['Gen','Genesis'],['Ps','Psalmen']].map(([a,b],k)=>`<button class="chip" data-bk="${a}" data-bn="${b}" aria-pressed="${k===0}">${a}</button>`).join('')}</div>
+  <div class="bst"><span class="bst-b"></span> <span class="bst-k"></span><span class="bst-c">,</span><span class="bst-v"></span></div>
+  <div class="row" style="justify-content:center;gap:18px">
+   <span class="stp"><span class="bst-lab k">Kapitel</span><button class="btn ghost" data-st="k-1" aria-label="Kapitel weniger">−</button><button class="btn ghost" data-st="k1" aria-label="Kapitel mehr">+</button></span>
+   <span class="stp"><span class="bst-lab v">Vers</span><button class="btn ghost" data-st="v-1" aria-label="Vers weniger">−</button><button class="btn ghost" data-st="v1" aria-label="Vers mehr">+</button></span></div>
+  <div class="simcap"></div><button class="btn sun" data-read>🔊 Vorlesen</button>`,
+ init(el){
+  const KN={'Joh 2,1':'Die Hochzeit zu Kana (Jesus verwandelt Wasser in Wein).','Mk 10,14':'Die Segnung der Kinder: „Lasst die Kinder zu mir kommen.“','Lk 2,1':'Die Weihnachtsgeschichte: Kaiser Augustus …','Gen 1,1':'„Am Anfang schuf Gott Himmel und Erde.“ – die Schöpfung','Ps 23,1':'„Der Herr ist mein Hirte.“','Lk 19,1':'Zachäus in Jericho','Lk 15,4':'Das Gleichnis vom verlorenen Schaf','Mt 2,1':'Jesus wird in Bethlehem geboren.','Mt 4,18':'Simon Petrus und Andreas – die Fischer','Lk 5,1':'Jesus am See Genezareth','Lk 2,41':'Der zwölfjährige Jesus im Tempel'};
+  let bk='Joh', bn='Johannes', k=2, v=1; const cap=el.querySelector('.simcap');
+  const say=()=>`${bn}, Kapitel ${k}, Vers ${v}`;
+  function upd(){ el.querySelector('.bst-b').textContent=bk; el.querySelector('.bst-k').textContent=k; el.querySelector('.bst-v').textContent=v;
+   const ref=`${bk} ${k},${v}`;
+   cap.innerHTML=`Die Bibelstelle ist im <b class="c-b">Buch ${bn}</b> in <b class="c-k">Kapitel ${k}</b>, <b class="c-v">Vers ${v}</b> zu finden.`+(KN[ref]?`<br>📖 <b>${KN[ref]}</b>`:''); }
+  el.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{ bk=b.dataset.bk; bn=b.dataset.bn; el.querySelectorAll('[data-bk]').forEach(x=>x.setAttribute('aria-pressed',x===b)); upd(); });
+  el.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{ const s=b.dataset.st, d=+s.slice(1); if(s[0]==='k') k=Math.max(1,Math.min(150,k+d)); else v=Math.max(1,Math.min(80,v+d)); upd(); });
+  el.querySelector('[data-read]').onclick=()=>speak(say()); upd(); }
+},
+evangelisten:{
+ html:()=>`<div class="row" style="justify-content:center">${[['Matthäus','👼','Engel'],['Markus','🦁','Löwe'],['Lukas','🐂','Stier'],['Johannes','🦅','Adler']].map(([n,e,s],i)=>`<button class="evb" data-i="${i}"><span class="evi" aria-hidden="true">${e}</span><span>${s}</span></button>`).join('')}</div>
+  <div class="simcap">Tippe auf ein Symbol.</div>`,
+ init(el){ const D=[['Matthäus','Engel (Mensch)','Er war Zöllner und einer der zwölf Jünger. Er beginnt sein Evangelium mit dem Stammbaum Jesu. So zeigt er Jesus als Mensch.','Mt'],
+   ['Markus','Löwe','Er berichtet viel von Reisen, auf denen die Lehren Jesu verkündigt werden. Der Löwe steht für Mut und Stärke.','Mk'],
+   ['Lukas','Stier','Er war Arzt und schrieb für Menschen, die Jesus noch nicht kannten. Der Stier ist ein Opfertier: Jesus opfert sich für uns.','Lk'],
+   ['Johannes','Adler','Er schreibt, dass Jesus Gottes Sohn ist, und erzählt viel über die Liebe Gottes. Der Adler fliegt hoch und sieht weit – wie Johannes, der tief über Gott nachdenkt.','Joh']];
+  const cap=el.querySelector('.simcap');
+  el.querySelectorAll('.evb').forEach(b=>b.onclick=()=>{ const d=D[+b.dataset.i]; el.querySelectorAll('.evb').forEach(x=>x.classList.toggle('on',x===b));
+   cap.innerHTML=`<b>${+b.dataset.i+1}. ${d[0]}</b> (${d[3]}) – Symbol: <b>${d[1]}</b><br>${d[2]}`; speak(`${d[0]}. ${d[1]}`); }); }
+},
+karte:{
+ html:()=>{ const P=[['Tyrus',95,30,1],['Kapernaum',180,86,0],['Kana',152,104,0],['Nazareth',150,126,0],['See Genezareth',212,104,1],['Jericho',188,250,0],['Emmaus',114,260,0],['Jerusalem',152,276,0],['Bethlehem',146,298,0]];
+  return `<svg viewBox="0 0 300 340" width="300" role="img" aria-label="Karte: Orte im Neuen Testament">
+   <path d="M0 0 L95 0 Q85 60 78 110 Q70 200 45 340 L0 340Z" fill="var(--water)" opacity=".7"/><text x="20" y="200" font-size="12" fill="var(--ink)" transform="rotate(-80 20 200)">Mittelmeer</text>
+   <ellipse cx="196" cy="100" rx="14" ry="20" fill="var(--water)" stroke="var(--ink)"/>
+   <path d="M197 120 Q192 160 200 200 Q196 240 205 275" fill="none" stroke="var(--blue)" stroke-width="3"/><text x="212" y="190" font-size="11" fill="var(--ink)">Jordan</text>
+   <ellipse cx="208" cy="300" rx="13" ry="28" fill="var(--water)" stroke="var(--ink)"/><text x="226" y="318" font-size="11" fill="var(--ink)">Totes Meer</text>
+   <text x="110" y="70" font-size="11" fill="var(--muted)" font-weight="700">GALILÄA</text><text x="95" y="205" font-size="11" fill="var(--muted)" font-weight="700">SAMARIA</text><text x="80" y="330" font-size="11" fill="var(--muted)" font-weight="700">JUDÄA</text>
+   ${P.map(([n,x,y,r])=>{ const see=n.startsWith('See'); return `<g class="ort" data-o="${n}" tabindex="0" role="button" aria-label="${n}" style="cursor:pointer">${n==='Nazareth'?`<ellipse cx="${x-28}" cy="${y-4}" rx="38" ry="11" fill="none" stroke="var(--bad)" stroke-width="2"/>`:''}${see?'':`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--ink)"/>`}<circle cx="${x}" cy="${y}" r="15" fill="transparent"/><text x="${see?x:x+(r?8:-8)}" y="${y+4}" font-size="12" text-anchor="${r?'start':'end'}" fill="var(--ink)">${see?'See':n}</text>${see?`<text x="${x}" y="${y+18}" font-size="12" fill="var(--ink)">Genezareth</text>`:''}</g>`; }).join('')}</svg>
+   <div class="simcap">Tippe auf einen Ort.</div>`; },
+ init(el){ const I={'Tyrus':['Mk 7,24','Jesus geht in das Gebiet von Tyrus am Mittelmeer.'],'Kapernaum':['Joh 6,24','Die Menschen fahren nach Kapernaum und suchen Jesus.'],'Kana':['Joh 2,1','In Kana ist eine Hochzeit. Jesus verwandelt Wasser in Wein.'],
+   'Nazareth':['Lösungswort','Hier ist Jesus aufgewachsen.'],'See Genezareth':['Lk 5,1','Jesus predigt am See. Hier leben die Fischer Simon Petrus und Andreas.'],'Jericho':['Mt 20,29','Jesus verlässt Jericho. Hier wohnte auch Zachäus.'],
+   'Emmaus':['Lk 24,13','Zwei Jünger gehen nach Emmaus.'],'Jerusalem':['Mt 20,17','Jesus zieht hinauf nach Jerusalem. Hier steht der Tempel.'],'Bethlehem':['Mt 2,1','Hier wird Jesus geboren.']};
+  const cap=el.querySelector('.simcap');
+  el.querySelectorAll('.ort').forEach(g=>{ const go=()=>{ const n=g.dataset.o, d=I[n]; el.querySelectorAll('.ort').forEach(x=>x.classList.toggle('on',x===g)); cap.innerHTML=`<b>${n}</b> · ${d[0]}<br>${d[1]}`; speak(n); };
+   g.onclick=go; g.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; }); }
+}
+});
+
 /* ---------- Fächer & Ordnung ---------- */
 const FACH = {
   deutsch:{de:'Deutsch', ko:'독일어(국어)', c:'var(--berry)'},
   mathe:{de:'Mathematik', ko:'수학', c:'var(--ok)'},
   sachunterricht:{de:'Sachunterricht', ko:'사회·과학', c:'var(--blue)'},
   englisch:{de:'Englisch', ko:'영어', c:'var(--sun)'},
-  religion:{de:'Religion', ko:'종교', c:'var(--muted)'},
+  religion:{de:'Religion', ko:'종교', c:'var(--lila)'},
   ethik:{de:'Ethik', ko:'윤리', c:'var(--muted)'},
   musik:{de:'Musik', ko:'음악', c:'var(--muted)'},
   kunst:{de:'Kunst / Werken', ko:'미술·공작', c:'var(--muted)'},
@@ -1131,6 +1238,283 @@ const GEN={
    return {q:`${a} − ${b} = ?`, a:String(r), ex:`Schritt für Schritt: ${a} − ${Math.floor(b/100)*100} − ${Math.floor(b%100/10)*10} − ${b%10} = ${r}`, c:'rechnen1000'}; },
  halbdoppel(){ const n=RI(1,9)*100+(Math.random()<.5?0:RI(1,4)*20); return Math.random()<.5? {q:`Die Hälfte von ${n} €?`, a:String(n/2), ex:`${n} : 2 = ${n/2}`, c:'geld'} : {q:`Das Doppelte von ${n/2} €?`, a:String(n), ex:`${n/2} + ${n/2} = ${n}`, c:'geld'}; }
 };
+/* ---------- Mathe 2: Geld, Minus mit Entbündeln, Längen ---------- */
+const eur=c=>`${Math.floor(c/100)},${String(c%100).padStart(2,'0')}`;
+Object.assign(SIM, {
+geldbeutel:{
+ html:()=>`<div class="coins">${[[1,'1 ct'],[2,'2 ct'],[5,'5 ct'],[10,'10 ct'],[20,'20 ct'],[50,'50 ct'],[100,'1 €'],[200,'2 €'],[500,'5 €'],[1000,'10 €']].map(([v,l])=>`<button class="coin ${v>=500?'note':v>=100?'euro':v>=10?'gold':'copper'}" data-v="${v}" aria-label="${l} dazulegen">${l}</button>`).join('')}</div>
+  <div class="tray" aria-live="polite" data-tray><span class="muted">Tippe auf Münzen und Scheine.</span></div>
+  <div class="gb3"><div><span class="muted">Euro und Cent</span><b data-a>0 € 0 ct</b></div><div><span class="muted">mit Komma</span><b data-b>0,00 €</b></div><div><span class="muted">nur Cent</span><b data-c>0 ct</b></div></div>
+  <div class="row" style="justify-content:center"><button class="btn ghost" data-undo>↶ Zurück</button><button class="btn ghost" data-clr>Leeren</button></div>`,
+ init(el){ let L=[]; const lab=v=>v>=100?(v/100)+' €':v+' ct';
+  const upd=()=>{ const s=L.reduce((a,b)=>a+b,0);
+   el.querySelector('[data-tray]').innerHTML=L.length?L.map(v=>`<span class="coin mini ${v>=500?'note':v>=100?'euro':v>=10?'gold':'copper'}">${lab(v)}</span>`).join(''):'<span class="muted">Tippe auf Münzen und Scheine.</span>';
+   el.querySelector('[data-a]').textContent=`${Math.floor(s/100)} € ${s%100} ct`;
+   el.querySelector('[data-b]').innerHTML=`${Math.floor(s/100)}<span class="kom">,</span>${String(s%100).padStart(2,'0')} €`;
+   el.querySelector('[data-c]').textContent=`${s} ct`; };
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ if(L.length<24){ L.push(+b.dataset.v); upd(); } });
+  el.querySelector('[data-undo]').onclick=()=>{ L.pop(); upd(); };
+  el.querySelector('[data-clr]').onclick=()=>{ L=[]; upd(); }; upd(); }
+},
+entbuendeln:{
+ html:()=>`<div class="row" style="justify-content:center">${['520-45','730-54','270-75','452-99','760-590','700-45'].map((x,k)=>`<button class="chip" data-ex="${x}" aria-pressed="${k===0}">${x.replace('-',' − ')}</button>`).join('')}<button class="chip" data-ex="neu">Neue</button></div>
+  <div class="stt" data-t></div><div class="simcap" data-c></div>
+  <div class="row" style="justify-content:center"><button class="btn ghost" data-d="-1">‹ Zurück</button><button class="btn" data-d="1">Weiter ›</button></div>`,
+ init(el){ let a,b,S,i;
+  function build(){ const A=[Math.floor(a/100),Math.floor(a%100/10),a%10], B=[Math.floor(b/100),Math.floor(b%100/10),b%10];
+   const st=[], cur=[...A], mark=[null,null,null], res=[null,null,null];
+   const snap=(txt,hi)=>st.push({cur:[...cur],mark:[...mark],res:[...res],txt,hi});
+   snap(`Schreib ${a} oben und ${b} darunter: Hunderter unter Hunderter, Zehner unter Zehner, Einer unter Einer. Wir fangen bei den <b>Einern</b> an.`,2);
+   if(cur[2]<B[2]){
+    if(cur[1]===0){ cur[0]--; cur[1]+=10; mark[0]=cur[0]; mark[1]=cur[1]; snap(`Einer: ${A[2]} − ${B[2]} geht nicht, und es gibt keinen Zehner. Tausche erst <b>1 Hunderter in 10 Zehner</b>.`,1); }
+    cur[1]--; cur[2]+=10; mark[1]=cur[1]; mark[2]=cur[2];
+    snap(`Einer: ${A[2]} − ${B[2]} geht nicht! Tausche <b>1 Zehner in 10 Einer</b>. Jetzt hast du ${cur[2]} Einer – und nur noch <b class="warn">${cur[1]} Zehner</b>. Streich die alte Zahl durch!`,2); }
+   res[2]=cur[2]-B[2]; snap(`Einer: ${cur[2]} − ${B[2]} = <b>${res[2]}</b>.`,2);
+   if(cur[1]<B[1]){ cur[0]--; cur[1]+=10; mark[0]=cur[0]; mark[1]=cur[1];
+    snap(`Zehner: ${cur[1]-10} − ${B[1]} geht nicht! ${mark[2]!==null?'(Denk dran: Es sind nicht mehr '+A[1]+', sondern '+(cur[1]-10)+' Zehner.) ':''}Tausche <b>1 Hunderter in 10 Zehner</b>. Jetzt: ${cur[1]} Zehner, <b class="warn">${cur[0]} Hunderter</b>.`,1); }
+   res[1]=cur[1]-B[1]; snap(`Zehner: ${cur[1]} − ${B[1]} = <b>${res[1]}</b>.${mark[2]!==null&&A[1]>=B[1]+0?'':''}`,1);
+   res[0]=cur[0]-B[0]; snap(`Hunderter: ${cur[0]} − ${B[0]} = <b>${res[0]}</b>.`,0);
+   const r=a-b; snap(`Ergebnis: <b>${a} − ${b} = ${r}</b>. Probe mit Plus: ${r} + ${b} = ${r+b} ✓`,-1);
+   return {A,B,st}; }
+  function draw(){ const {A,B,st}=S, s=st[i]; const cell=(v,k)=>`<td class="${s.hi===k?'hi':''}">${v}</td>`;
+   el.querySelector('[data-t]').innerHTML=`<table class="stw"><tr><th>H</th><th>Z</th><th>E</th></tr>
+    <tr class="neu">${s.mark.map((m,k)=>`<td class="${s.hi===k?'hi':''}">${m===null?'':m}</td>`).join('')}</tr>
+    <tr>${A.map((v,k)=>`<td class="${s.hi===k?'hi':''}${s.mark[k]!==null?' alt':''}">${v}</td>`).join('')}</tr>
+    <tr class="sub"><td class="${s.hi===0?'hi':''}"><span class="op">−</span>${B[0]||''}</td>${cell(B[1],1)}${cell(B[2],2)}</tr>
+    <tr class="res">${s.res.map((v,k)=>`<td class="${s.hi===k?'hi':''}">${v===null?'':v}</td>`).join('')}</tr></table>`;
+   el.querySelector('[data-c]').innerHTML=s.txt; }
+  function setEx(x){ if(x==='neu'){ do{ a=RI(3,9)*100+RI(0,4)*10+RI(0,4); b=RI(0,2)*100+RI(5,9)*10+RI(5,9); }while(a-b<100); } else [a,b]=x.split('-').map(Number); S=build(); i=0; draw(); }
+  el.querySelectorAll('[data-ex]').forEach(c=>c.onclick=()=>{ el.querySelectorAll('[data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===c)); setEx(c.dataset.ex); });
+  el.querySelectorAll('[data-d]').forEach(c=>c.onclick=()=>{ i=Math.max(0,Math.min(S.st.length-1,i+ +c.dataset.d)); draw(); });
+  setEx('520-45'); }
+},
+lineal:{
+ html:()=>`<div class="row" style="justify-content:center"><button class="chip" data-m="cm" aria-pressed="true">Lineal: cm und mm</button><button class="chip" data-m="m" aria-pressed="false">Maßband: m und cm</button></div>
+  <svg viewBox="0 0 540 100" width="540" role="img" aria-label="Lineal" data-svg></svg>
+  <label class="muted" style="display:block;text-align:center">Länge einstellen <input type="range" data-r style="width:min(420px,90%);vertical-align:middle"></label>
+  <div class="gb3" data-o></div><div class="simcap" data-c></div>`,
+ init(el){ let mode='cm'; const r=el.querySelector('[data-r]');
+  function cfg(){ if(mode==='cm'){ r.min=0; r.max=150; r.step=1; r.value=34; } else { r.min=0; r.max=300; r.step=1; r.value=78; } }
+  function draw(){ const v=+r.value, cm=mode==='cm'; const max=cm?150:300, X=x=>20+500*x/max; let t='';
+   for(let k=0;k<=max;k++){ const big=cm?k%10===0:k%100===0, mid=cm?k%5===0:k%10===0; if(!cm&&!mid&&!big) continue;
+    t+=`<line x1="${X(k)}" y1="16" x2="${X(k)}" y2="${16+(big?26:mid?(cm?18:14):10)}" stroke="var(--ink)" stroke-width="${big?1.6:.8}"/>`;
+    if(big) t+=`<text x="${X(k)}" y="62" font-size="${cm?(k%20===0?20:0):22}" text-anchor="middle" fill="var(--ink)">${cm?k/10:k/100+' m'}</text>`;
+    else if(!cm&&k%50===0) t+=`<text x="${X(k)}" y="60" font-size="15" text-anchor="middle" fill="var(--muted)">${k} cm</text>`; }
+   el.querySelector('[data-svg]').innerHTML=`<rect x="10" y="14" width="520" height="52" rx="4" fill="${cm?'var(--sun-soft)':'var(--card)'}" stroke="var(--ink)"/>${t}
+    <rect x="20" y="74" width="${Math.max(0,X(v)-20)}" height="20" rx="3" fill="var(--blue)"/><text x="${Math.min(X(v)+6,450)}" y="92" font-size="20" fill="var(--ink)">${cm?v+' mm':v+' cm'}</text>`;
+   const o=el.querySelector('[data-o]'), c=el.querySelector('[data-c]');
+   if(cm){ const a=Math.floor(v/10), b=v%10; o.innerHTML=`<div><span class="muted">cm und mm</span><b>${a} cm ${b} mm</b></div><div><span class="muted">nur mm</span><b>${v} mm</b></div><div><span class="muted">mit Komma</span><b>${a}<span class="kom">,</span>${b} cm</b></div>`;
+    c.innerHTML=`1 cm = 10 mm. Die Zahl nach dem Komma sind die <b>Millimeter</b>.`; }
+   else { const a=Math.floor(v/100), b=v%100; o.innerHTML=`<div><span class="muted">m und cm</span><b>${a} m ${b} cm</b></div><div><span class="muted">nur cm</span><b>${v} cm</b></div><div><span class="muted">mit Komma</span><b>${a}<span class="kom">,</span>${String(b).padStart(2,'0')} <span class="unit">m</span></b></div>`;
+    c.innerHTML=`1 m = 100 cm. Mit Komma schreibst du <b>Meter</b>: ${a},${String(b).padStart(2,'0')} <b>m</b> – nicht ${a},${String(b).padStart(2,'0')} cm! ${v<100?`Weniger als 1 m: vorne steht eine <b>0</b>.`:''}`; } }
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ mode=b.dataset.m; el.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b)); cfg(); draw(); });
+  r.oninput=draw; cfg(); draw(); }
+}
+});
+
+/* Generatoren für Thema Mathe 2 */
+Object.assign(GEN, {
+ geld(){ const k=RI(0,4);
+  if(k===0){ const e=RI(0,19), c=[5,8,10,25,40,50,65,75,90,95][RI(0,9)]; return {q:`${e} € ${c} ct = ? € (mit Komma)`, a:eur(e*100+c), ex:`Euro vor das Komma, Cent nach dem Komma – immer zwei Stellen: ${e} € ${c} ct = ${eur(e*100+c)} €.${c<10?' Achtung: '+c+' ct schreibst du als 0'+c+'.':''}`, c:'geldkomma'}; }
+  if(k===1){ const v=RI(1,30)*25+RI(0,4); return {q:`${eur(v)} € = ? ct`, a:String(v), ex:`1 € = 100 ct. ${eur(v)} € = ${Math.floor(v/100)} € ${v%100} ct = ${v} ct.`, c:'geldkomma'}; }
+  if(k===2){ const v=[RI(1,99),RI(101,999),RI(100,1200)][RI(0,2)]; return {q:`${v} ct = ? € (mit Komma)`, a:eur(v), ex:`${v} ct = ${Math.floor(v/100)} € ${v%100} ct = ${eur(v)} €.${v<100?' Weniger als 1 €: vorne steht 0.':''}`, c:'geldkomma'}; }
+  if(k===3){ const x=RI(1,6)*100+RI(0,19)*5, y=RI(1,4)*100+RI(0,19)*5; return {q:`${eur(x)} € + ${eur(y)} € = ? €`, a:eur(x+y), ex:`In Cent: ${x} ct + ${y} ct = ${x+y} ct = ${eur(x+y)} €.`, c:'geldrechnen'}; }
+  const p=RI(1,8)*100+RI(0,19)*5, z=Math.ceil((p+1)/500)*500; return {q:`Du bezahlst ${eur(p)} € mit ${z/100} €. Wie viel Rückgeld? (? €)`, a:eur(z-p), ex:`${eur(p)} € + ? = ${eur(z)} €. Ergänze: ${eur(z-p)} €.`, c:'geldrechnen'}; },
+ plus3(){ let a,b; do{ a=RI(120,680); b=RI(105,390); }while(a+b>=1000||((a%10)+(b%10)<10&&(a%100)+(b%100)<100)); return {q:`${a} + ${b} = ?`, a:String(a+b), ex:`${a} + ${Math.floor(b/100)*100} = ${a+Math.floor(b/100)*100}, + ${Math.floor(b%100/10)*10} = ${a+Math.floor(b/10)*10}, + ${b%10} = ${a+b}.`, c:'plus3'}; },
+ minus3(){ let a,b,dbl=Math.random()<.7; do{ a=RI(3,9)*100+RI(0,9)*10+RI(0,9); b=RI(0,4)*100+RI(1,9)*10+RI(1,9); }while(a-b<20||(dbl&&!((a%10)<(b%10)&&(Math.floor(a%100/10)-1)<Math.floor(b%100/10)))||(!dbl&&(a%10)>=(b%10)));
+  const r=a-b; return {q:`${a} − ${b} = ?`, a:String(r), ex:`Einer zu wenig → 1 Zehner tauschen${dbl?', dann Zehner zu wenig → 1 Hunderter tauschen. Vergiss nicht: Der Zehner ist schon weg!':'.'} Ergebnis ${r}. Probe: ${r} + ${b} = ${a}.`, c:'minus3'}; },
+ ueberschlag(){ const a=RI(110,690), b=RI(110,890-Math.min(a,500)), p=Math.random()<.6||a<=b; const R=x=>Math.round(x/100)*100;
+  if(p&&a+b<1000) return {q:`Überschlag (auf Hunderter runden): ${a} + ${b} ≈ ?`, a:String(R(a)+R(b)), ex:`${a} ≈ ${R(a)}, ${b} ≈ ${R(b)}. ${R(a)} + ${R(b)} = ${R(a)+R(b)}.`, c:'ueberschlag'};
+  const x=Math.max(a,b), y=Math.min(a,b); if(R(x)-R(y)<100) return GEN.ueberschlag(); return {q:`Überschlag (auf Hunderter runden): ${x} − ${y} ≈ ?`, a:String(R(x)-R(y)), ex:`${x} ≈ ${R(x)}, ${y} ≈ ${R(y)}. ${R(x)} − ${R(y)} = ${R(x)-R(y)}.`, c:'ueberschlag'}; },
+ platzhalter(){ const k=RI(0,3), a=RI(12,68)*10+RI(0,1)*RI(1,9), b=RI(3,25)*10;
+  if(k===0) return {q:`${a} + □ = ${a+b}. □ = ?`, a:String(b), ex:`Rechne rückwärts: ${a+b} − ${a} = ${b}.`, c:'gleichung'};
+  if(k===1) return {q:`□ − ${b} = ${a}. □ = ?`, a:String(a+b), ex:`Umkehraufgabe: ${a} + ${b} = ${a+b}.`, c:'gleichung'};
+  if(k===2) return {q:`${a+b} − □ = ${a}. □ = ?`, a:String(b), ex:`${a+b} − ${a} = ${b}.`, c:'gleichung'};
+  const g=a+RI(4,9); return {q:`${a} + □ < ${g}. Welche Zahl ist die größte, die passt?`, a:String(g-a-1), ex:`${a} + ${g-a} = ${g} ist schon zu viel (nicht kleiner). Also passt höchstens ${g-a-1}.`, c:'ungleichung'}; },
+ laengen(){ const k=RI(0,5);
+  if(k===0){ const m=RI(2,9); return {q:`${m} m = ? cm`, a:String(m*100), ex:`1 m = 100 cm → ${m} m = ${m*100} cm.`, c:'laengen'}; }
+  if(k===1){ const d=RI(12,85); return {q:`${d} dm = ? cm`, a:String(d*10), ex:`1 dm = 10 cm → ${d} dm = ${d*10} cm.`, c:'laengen'}; }
+  if(k===2){ const c=RI(2,15), m=RI(1,9); return {q:`${c} cm ${m} mm = ? mm`, a:String(c*10+m), ex:`${c} cm = ${c*10} mm, + ${m} mm = ${c*10+m} mm.`, c:'laengen'}; }
+  if(k===3){ const v=RI(11,95)*10; return {q:`${v} mm = ? cm`, a:String(v/10), ex:`10 mm = 1 cm → ${v} mm = ${v/10} cm.`, c:'laengen'}; }
+  if(k===4){ const v=RI(1,9)*100+RI(1,99); return {q:`${v} cm = ? m ? cm (schreib z. B. 2 m 5 cm)`, a:`${Math.floor(v/100)} m ${v%100} cm`, ex:`100 cm = 1 m → ${v} cm = ${Math.floor(v/100)} m ${v%100} cm.`, c:'laengen'}; }
+  const m=RI(1,99)*10+RI(0,9); return {q:`1 km = 1000 m. ${m} m + ? m = 1 km`, a:String(1000-m), ex:`1000 − ${m} = ${1000-m}.`, c:'km'}; },
+ laengenkomma(){ const k=RI(0,3), v=[RI(5,99),RI(101,999),RI(101,209)][RI(0,2)], s=`${Math.floor(v/100)},${String(v%100).padStart(2,'0')}`;
+  if(k===0) return {q:`${v} cm = ? m (mit Komma)`, a:s+' m', ex:`${v} cm = ${Math.floor(v/100)} m ${v%100} cm = ${s} m. Mit Komma ist die Einheit Meter!`, c:'laengenkomma'};
+  if(k===1) return {q:`${s} m = ? cm`, a:String(v), ex:`${s} m = ${Math.floor(v/100)} m ${v%100} cm = ${v} cm.`, c:'laengenkomma'};
+  if(k===2) return {q:`${Math.floor(v/100)} m ${v%100} cm = ? m (mit Komma)`, a:s+' m', ex:`Meter vor das Komma, Zentimeter danach (zwei Stellen): ${s} m.`, c:'laengenkomma'};
+  const c=RI(2,14), m=RI(1,9); return {q:`${c} cm ${m} mm = ? cm (mit Komma)`, a:`${c},${m} cm`, ex:`Millimeter nach dem Komma: ${c} cm ${m} mm = ${c},${m} cm.`, c:'laengenkomma'}; }
+});
+
+/* ---------- Sachunterricht 3: Kartoffel ---------- */
+const KS={skin:'#B98A4E',flesh:'#F4E2A0',mark:'#FBF3D2',leaf:'#3E9A55',leafY:'#C9B23A',soil:'#C99A6A',dirt:'#8A6A45'};
+function labelSim(o){
+ return {
+  html:()=>`<div class="row" style="justify-content:center"><button class="chip" data-m="e" aria-pressed="true">Entdecken</button><button class="chip" data-m="a" aria-pressed="false">Alle Namen</button><button class="chip" data-m="q" aria-pressed="false">Quiz: Finde …</button></div>
+   <svg class="lsim" viewBox="${o.vb}" width="${o.w}" role="img" aria-label="${o.label}">${o.svg}${o.lbl.map(([x,y,t,a,lx,ly])=>`<g class="lbl">${lx!=null?`<line x1="${lx}" y1="${ly}" x2="${x}" y2="${y-4}" stroke="var(--muted)" stroke-width="1"/>`:''}<text x="${x}" y="${y}" font-size="13" text-anchor="${a||'middle'}" fill="var(--ink)" font-weight="700">${t}</text></g>`).join('')}</svg>
+   <div class="simcap" aria-live="polite">Tippe auf einen Teil.</div>`,
+  init(el){ let mode='e', target=null, score=0, n=0, last=-1; const cap=el.querySelector('.simcap'), svg=el.querySelector('svg'), parts=el.querySelectorAll('[data-p]');
+   const hi=id=>parts.forEach(g=>g.classList.toggle('on', g.dataset.p===id));
+   function ask(){ let k; do{ k=RI(0,o.parts.length-1); }while(k===last&&o.parts.length>1); last=k; target=o.parts[k]; hi(null); cap.innerHTML=`Wo ist: <b>${target.n}</b>? <span class="muted">(${score} von ${n} richtig)</span>`; }
+   parts.forEach(g=>{ const p=o.parts.find(x=>x.id===g.dataset.p); g.setAttribute('tabindex','0'); g.setAttribute('role','button'); g.setAttribute('aria-label',p.n);
+    const go=()=>{ if(mode!=='q'){ hi(p.id); cap.innerHTML=`<b>${p.n}</b><br>${p.info}`; speak(p.n); return; }
+     n++; if(p.id===target.id){ score++; hi(p.id); cap.innerHTML=`✓ Richtig: <b>${p.n}</b>! <span class="muted">(${score} von ${n})</span>`; speak(p.n); setTimeout(()=>{ if(mode==='q') ask(); },1300); }
+     else cap.innerHTML=`✗ Das ist <b>${p.n}</b>. Such weiter: <b>${target.n}</b> <span class="muted">(${score} von ${n})</span>`; };
+    g.onclick=go; g.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; });
+   el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ mode=b.dataset.m; el.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b)); svg.classList.toggle('showlbl',mode==='a'); hi(null);
+    if(mode==='q'){ score=0; n=0; ask(); } else cap.textContent=mode==='a'?'So heißen die Teile. Tippe auf einen Teil für mehr Infos.':'Tippe auf einen Teil.'; });
+  }};
+}
+function stepSim(o){ // o: {n, draw(i)->svg, txt[i], vb, w, label}
+ return {
+  html:()=>`<svg viewBox="${o.vb}" width="${o.w}" role="img" aria-label="${o.label}" data-s></svg><div class="simcap" aria-live="polite"></div>
+   <div class="row" style="justify-content:center"><button class="btn ghost" data-d="-1">‹ Zurück</button><span class="muted" data-n></span><button class="btn" data-d="1">Weiter ›</button></div>`,
+  init(el){ let i=0; const N=o.txt.length;
+   const upd=()=>{ el.querySelector('[data-s]').innerHTML=o.draw(i); el.querySelector('.simcap').innerHTML=o.txt[i]; el.querySelector('[data-n]').textContent=(i+1)+' / '+N; };
+   el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ i=Math.max(0,Math.min(N-1,i+ +b.dataset.d)); upd(); }); upd(); }
+ };
+}
+const tuber=(x,y,rx,ry,f,rot)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f||KS.flesh}" stroke="${KS.dirt}" stroke-width="1.5" transform="rotate(${rot||0} ${x} ${y})"/>`;
+const leafAt=(x,y,r,c,rot)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.55}" fill="${c||KS.leaf}" stroke="#2A6B3B" stroke-width="1" transform="rotate(${rot||0} ${x} ${y})"/>`;
+const flower=(x,y,c)=>[0,72,144,216,288].map(a=>`<circle cx="${(x+6*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(y+6*Math.sin(a*Math.PI/180)).toFixed(1)}" r="4.5" fill="${c||'#FFFFFF'}" stroke="#7A6A9A" stroke-width=".8"/>`).join('')+`<circle cx="${x}" cy="${y}" r="2.8" fill="#F2B705"/>`;
+
+Object.assign(SIM, {
+knolle: labelSim({vb:'0 0 420 250', w:420, label:'Querschnitt einer Kartoffelknolle',
+ svg:`<g data-p="rinde"><ellipse cx="190" cy="128" rx="142" ry="88" fill="${KS.flesh}"/></g>
+  <g data-p="mark"><path d="M80 130 C120 122 150 118 185 126 C205 112 230 96 262 86 C240 104 222 118 212 130 C240 136 268 148 296 168 C262 158 232 148 200 142 C170 150 128 146 80 130Z" fill="${KS.mark}" stroke="#D8C67E" stroke-width="2"/></g>
+  <ellipse cx="190" cy="128" rx="118" ry="70" fill="none" stroke="#E1C873" stroke-width="1.5" stroke-dasharray="4 4" pointer-events="none"/>
+  <g data-p="schale"><ellipse cx="190" cy="128" rx="146" ry="92" fill="none" stroke="${KS.skin}" stroke-width="8"/><ellipse cx="190" cy="128" rx="146" ry="92" fill="none" stroke="transparent" stroke-width="16"/></g>
+  <g data-p="auge"><circle cx="318" cy="72" r="7" fill="#6B4A22"/><circle cx="318" cy="72" r="15" fill="transparent"/></g>
+  <g data-p="trieb"><path d="M321 66 C338 44 350 34 372 20" stroke="#7A5BA0" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M360 26 C370 14 384 14 392 20 C382 28 370 30 360 26Z" fill="${KS.leaf}"/><path d="M321 66 C338 44 350 34 372 20" stroke="transparent" stroke-width="20" fill="none"/></g>`,
+ lbl:[[40,30,'Schale','start',70,52],[40,214,'Rindenschicht','start',90,170],[190,232,'Markschicht','middle',190,140],[300,112,'Auge','middle',316,82],[392,52,'Trieb','end',360,30]],
+ parts:[{id:'schale',n:'Schale (Korkschicht)',info:'Die dünne Schale ganz außen schützt die Knolle wie eine Haut – vor Austrocknen und Krankheiten.'},
+  {id:'rinde',n:'Rindenschicht',info:'Liegt direkt unter der Schale. Hier ist besonders viel <b>Stärke</b> gespeichert.'},
+  {id:'mark',n:'Markschicht',info:'Ganz innen in der Mitte. Das Mark enthält viel <b>Wasser</b>.'},
+  {id:'auge',n:'Auge',info:'Eine kleine Vertiefung in der Schale. Aus den Augen wachsen die <b>Triebe</b> (Keime) – nicht Blüten!'},
+  {id:'trieb',n:'Trieb (Keim)',info:'Wächst aus dem Auge, wenn die Kartoffel länger liegt. Aus dem Trieb wird eine neue Kartoffelpflanze.'}]}),
+kpflanze: labelSim({vb:'0 0 380 340', w:380, label:'Kartoffelpflanze über und unter der Erde',
+ svg:`<rect x="0" y="0" width="380" height="150" fill="transparent"/><rect x="0" y="150" width="380" height="190" fill="${KS.soil}" opacity=".45"/><line x1="0" y1="150" x2="380" y2="150" stroke="${KS.dirt}" stroke-width="2"/>
+  <text x="372" y="144" font-size="11" text-anchor="end" fill="var(--muted)">Erdoberfläche</text>
+  <g data-p="wurzel">${[[-30,300],[-10,320],[12,318],[34,296],[-48,270],[50,268]].map(([dx,y])=>`<path d="M190 200 Q${190+dx*.6} ${(200+y)/2} ${190+dx} ${y}" stroke="#7A5A3A" stroke-width="1.6" fill="none"/>`).join('')}<path d="M150 205 L230 205 L240 320 L140 320Z" fill="transparent"/></g>
+  <g data-p="auslaeufer"><path d="M188 165 C150 170 120 185 96 210" stroke="#E8D8B0" stroke-width="4" fill="none"/><path d="M192 168 C230 175 262 192 284 222" stroke="#E8D8B0" stroke-width="4" fill="none"/><path d="M186 175 C160 200 140 232 120 262" stroke="#E8D8B0" stroke-width="4" fill="none"/><path d="M194 178 C222 205 240 238 258 268" stroke="#E8D8B0" stroke-width="4" fill="none"/>
+   <path d="M188 165 C150 170 120 185 96 210 M192 168 C230 175 262 192 284 222 M186 175 C160 200 140 232 120 262 M194 178 C222 205 240 238 258 268" stroke="transparent" stroke-width="16" fill="none"/></g>
+  <g data-p="tochter">${tuber(84,218,20,14)}${tuber(296,230,22,15)}${tuber(112,272,18,13)}${tuber(266,278,19,13)}</g>
+  <g data-p="mutter">${tuber(190,195,26,19,'#9C7A4E')}<path d="M172 190 Q180 196 186 188 M196 202 Q204 196 210 204" stroke="#5E4426" stroke-width="1.5" fill="none"/></g>
+  <g data-p="staengel"><path d="M190 178 L190 36" stroke="#2F7A44" stroke-width="7"/><path d="M190 100 L150 70 M190 82 L232 58 M190 120 L236 104" stroke="#2F7A44" stroke-width="3.5"/><path d="M190 178 L190 36" stroke="transparent" stroke-width="18"/></g>
+  <g data-p="blatt">${leafAt(140,64,20,0,-30)}${leafAt(124,84,16,0,10)}${leafAt(244,52,20,0,25)}${leafAt(250,98,18,0,-10)}${leafAt(160,118,18,0,20)}${leafAt(214,132,16,0,-20)}${leafAt(150,40,14,0,-60)}</g>
+  <g data-p="bluete">${flower(176,24,'#FFFFFF')}${flower(196,14,'#E7D3F7')}${flower(210,32,'#FFFFFF')}<rect x="164" y="2" width="58" height="40" fill="transparent"/></g>
+  <g data-p="beere"><circle cx="228" cy="44" r="6" fill="#7DBE5A" stroke="#2A6B3B"/><circle cx="238" cy="36" r="5" fill="#7DBE5A" stroke="#2A6B3B"/><circle cx="233" cy="40" r="14" fill="transparent"/></g>`,
+ lbl:[[110,14,'Blüten','middle',172,20],[300,22,'Beeren','middle',236,38],[320,80,'Blätter','middle',254,96],[60,140,'Stängel','start',186,130],[330,178,'Ausläufer','middle',272,200],[40,250,'Tochterknolle','start',80,232],[320,320,'Mutterknolle','middle',212,200],[60,330,'Wurzeln','start',160,300]],
+ parts:[{id:'bluete',n:'Blüten',info:'Sie sind weiß, rosa oder violett und blühen im Sommer.'},
+  {id:'beere',n:'Beeren (Früchte)',info:'Kleine grüne Kugeln, die aus den Blüten entstehen. Sie sind <b>giftig</b> – niemals essen!'},
+  {id:'blatt',n:'Blätter',info:'Sie sammeln Sonnenlicht und geben der Pflanze Energie.'},
+  {id:'staengel',n:'Stängel',info:'Er trägt die Blätter und Blüten und leitet Wasser und Nährstoffe.'},
+  {id:'auslaeufer',n:'unterirdische Ausläufer',info:'Triebe unter der Erde. An ihren Enden wachsen die neuen Kartoffeln.'},
+  {id:'tochter',n:'Tochterknollen',info:'Die neuen Kartoffeln. Sie wachsen an den Ausläufern – die ernten und essen wir.'},
+  {id:'mutter',n:'Mutterknolle (Pflanzknolle)',info:'Die Kartoffel, die man im Frühjahr in die Erde gesteckt hat. Sie schrumpft, weil sie ihre Nährstoffe an die jungen Knollen abgibt.'},
+  {id:'wurzel',n:'Wurzeln',info:'Sie halten die Pflanze im Boden fest und nehmen Wasser und Nährstoffe auf.'}]}),
+kaefer: labelSim({vb:'0 0 320 340', w:320, label:'Kartoffelkäfer von oben',
+ svg:`<g data-p="beine">${[[-1,100,-1],[-1,140,0],[-1,180,1],[1,100,-1],[1,140,0],[1,180,1]].map(([s,y,k])=>`<path d="M${160+s*30} ${y} L${160+s*72} ${y-18+k*22} L${160+s*96} ${y+8+k*34}" stroke="#3A2A14" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M${160+s*30} ${y} L${160+s*72} ${y-18+k*22} L${160+s*96} ${y+8+k*34}" stroke="transparent" stroke-width="14" fill="none"/>`).join('')}</g>
+  <g data-p="hinterleib"><ellipse cx="160" cy="292" rx="34" ry="16" fill="#E6A33A" stroke="#3A2A14" stroke-width="1.5"/></g>
+  <g data-p="fluegel"><path d="M160 118 C110 118 98 170 104 220 C110 262 136 296 160 300 C184 296 210 262 216 220 C222 170 210 118 160 118Z" fill="#F2D45C" stroke="#3A2A14" stroke-width="2"/>
+   ${[-46,-34,-22,-12,-4,4,12,22,34,46].map(d=>`<path d="M${160+d*.9} 126 Q${160+d*1.12} 210 ${160+d*.7} 288" stroke="#1F1A12" stroke-width="${Math.abs(d)>30?3.5:3}" fill="none"/>`).join('')}<line x1="160" y1="118" x2="160" y2="300" stroke="#3A2A14" stroke-width="2"/></g>
+  <g data-p="brust"><ellipse cx="160" cy="104" rx="38" ry="20" fill="#F0B848" stroke="#3A2A14" stroke-width="2"/>${[[146,100],[160,96],[174,100],[140,110],[180,110],[160,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#1F1A12"/>`).join('')}</g>
+  <g data-p="kopf"><ellipse cx="160" cy="72" rx="22" ry="15" fill="#F0B848" stroke="#3A2A14" stroke-width="2"/></g>
+  <g data-p="augen"><circle cx="143" cy="66" r="4.5" fill="#1F1A12"/><circle cx="177" cy="66" r="4.5" fill="#1F1A12"/><circle cx="143" cy="66" r="10" fill="transparent"/><circle cx="177" cy="66" r="10" fill="transparent"/></g>
+  <g data-p="mund"><path d="M152 58 L148 48 M168 58 L172 48" stroke="#3A2A14" stroke-width="3.5" stroke-linecap="round"/><rect x="142" y="40" width="36" height="18" fill="transparent"/></g>
+  <g data-p="fuehler"><path d="M146 60 C132 40 122 26 110 10 M174 60 C188 40 198 26 210 10" stroke="#3A2A14" stroke-width="3" fill="none" stroke-dasharray="5 2"/><path d="M146 60 C132 40 122 26 110 10 M174 60 C188 40 198 26 210 10" stroke="transparent" stroke-width="14" fill="none"/></g>`,
+ lbl:[[60,20,'Fühler','middle',114,18],[262,48,'Mundwerkzeuge','middle',172,50],[40,70,'Augen','start',138,66],[270,80,'Kopf','middle',182,72],[285,118,'Brust','middle',198,104],[30,250,'Flügel','start',120,230],[290,250,'Beine','middle',250,210],[70,330,'Hinterleib','start',128,296]],
+ parts:[{id:'kopf',n:'Kopf',info:'Der vordere Teil. Hier sitzen Augen, Fühler und Mundwerkzeuge.'},
+  {id:'augen',n:'Augen',info:'Damit sieht der Käfer.'},
+  {id:'fuehler',n:'Fühler',info:'Zwei Fühler zum Tasten und Riechen.'},
+  {id:'mund',n:'Mundwerkzeuge',info:'Damit frisst der Käfer die Kartoffelblätter.'},
+  {id:'brust',n:'Brust',info:'Der mittlere Teil. Hier sind die 6 Beine und die Flügel festgewachsen.'},
+  {id:'fluegel',n:'Flügel',info:'Harte Deckflügel: gelb mit 10 schwarzen Streifen. Darunter liegen dünne Flügel zum Fliegen.'},
+  {id:'beine',n:'Beine',info:'Der Käfer hat <b>6 Beine</b> – wie alle Insekten.'},
+  {id:'hinterleib',n:'Hinterleib',info:'Der hintere Teil des Körpers, unter den Flügeln versteckt. Insekten haben 3 Teile: Kopf, Brust, Hinterleib.'}]}),
+kentw: stepSim({vb:'0 0 360 260', w:360, label:'Entwicklung der Kartoffelpflanze',
+ txt:['<b>1. Frühjahr:</b> Eine Kartoffel lag länger – aus ihren <b>Augen</b> wachsen <b>Triebe</b> (Keime). Diese Saatkartoffel (<b>Mutterknolle</b>) wird in die Erde gesteckt.',
+  '<b>2.</b> Die Keime wachsen nach oben und <b>durchbrechen die Erdoberfläche</b>. Nach unten wachsen <b>Wurzeln</b>.',
+  '<b>3.</b> Es bilden sich grüne <b>Stängel und Blätter</b>. Sie sammeln Sonnenlicht und geben der Pflanze Energie.',
+  '<b>4.</b> Unter der Erde wachsen <b>Ausläufer</b>. An ihren Enden entstehen neue Kartoffeln: die <b>Tochterknollen</b>. Die Mutterknolle <b>schrumpft</b>, weil sie ihre Nährstoffe abgibt.',
+  '<b>5. Sommer:</b> Die Pflanze bildet <b>Blüten</b> – weiß, rosa oder violett. Manchmal entstehen kleine grüne <b>Früchte</b>. Sie sind <b>giftig</b>!',
+  '<b>6. Herbst:</b> Die Pflanze wird gelb und <b>verwelkt</b>. Sie hat ihre ganze Kraft in die jungen Knollen gesteckt – die Tochterknollen sind <b>reif</b>.',
+  '<b>7. Ernte:</b> Die Kartoffeln werden mit einer <b>Grabegabel</b> oder einer <b>Erntemaschine</b> aus der Erde geholt.'],
+ draw(i){ const G=130, y=KS; let s=`<rect x="0" y="${G}" width="360" height="130" fill="${y.soil}" opacity=".45"/><line x1="0" y1="${G}" x2="360" y2="${G}" stroke="${y.dirt}" stroke-width="2"/><text x="352" y="${G-6}" font-size="11" text-anchor="end" fill="var(--muted)">Erdoberfläche</text>`;
+  s+=`<text x="16" y="24" font-size="22">${['🌱','🌱','☀️','☀️','🌸','🍂','🧺'][i]}</text>`;
+  const mx=180,my=180, sc=[1,1,.95,.75,.65,.55,.5][i];
+  if(i<6) s+=tuber(mx,my,30*sc,22*sc,i>=3?'#9C7A4E':KS.flesh);
+  if(i===0) s+=`<path d="M190 162 L198 150 M172 164 L166 152" stroke="#7A5BA0" stroke-width="4" stroke-linecap="round"/>`;
+  if(i>=1&&i<6){ s+=[[-26,226],[-8,236],[10,234],[28,224]].map(([dx,yy])=>`<path d="M${mx} ${my+12} Q${mx+dx*.5} ${(my+yy)/2} ${mx+dx} ${yy}" stroke="#7A5A3A" stroke-width="1.4" fill="none"/>`).join('');
+   const top=[0,G-22,60,48,40,46][i]; s+=`<path d="M${mx} ${my-14} L${mx} ${top}" stroke="${i===5?'#9A8A3A':'#2F7A44'}" stroke-width="${i===1?4:6}"/>`;
+   if(i>=2){ const c=i===5?y.leafY:y.leaf; s+=leafAt(mx-30,top+30,18,c,-25)+leafAt(mx+30,top+22,18,c,25)+leafAt(mx-26,top+62,16,c,15)+leafAt(mx+28,top+58,16,c,-15)+leafAt(mx,top-6,12,c,90); }
+   if(i===4) s+=flower(mx-10,30,'#FFFFFF')+flower(mx+12,24,'#E7D3F7')+flower(mx+26,40,'#F6C9DA')+`<circle cx="${mx+40}" cy="52" r="5" fill="#7DBE5A" stroke="#2A6B3B"/>`;
+   if(i>=3){ const k=[0,0,0,.6,.85,1,1][i]; s+=[[90,190,-1],[270,196,1],[120,236,-1],[250,238,1]].map(([x,yy])=>`<path d="M${mx} ${my-6} Q${(mx+x)/2} ${yy-30} ${x} ${yy}" stroke="#E8D8B0" stroke-width="3" fill="none"/>`+tuber(x,yy,20*k,14*k)).join(''); } }
+  if(i===6){ s+=`<path d="M70 ${G} L330 ${G}" stroke="${y.dirt}" stroke-width="2"/><path d="M100 120 L100 40 M90 120 L90 140 M100 120 L100 142 M110 120 L110 140 M86 120 L114 120" stroke="#6B6B6B" stroke-width="4" fill="none"/><path d="M200 70 L320 70 L304 122 L216 122Z" fill="#C99A55" stroke="${y.dirt}" stroke-width="2"/>`+[[230,66],[256,60],[282,64],[300,70],[244,54],[272,50]].map(([x,yy])=>tuber(x,yy,16,11)).join(''); }
+  return s; }}),
+kzyklus: stepSim({vb:'0 0 360 300', w:360, label:'Entwicklung des Kartoffelkäfers im Kreis',
+ txt:['<b>1. Das Ei:</b> Das Weibchen legt viele gelb-orange Eier an die <b>Unterseite</b> der Kartoffelblätter.',
+  '<b>2. Die Junglarve:</b> Nach einigen Tagen schlüpfen kleine Larven. Sie fressen sofort die Blätter.',
+  '<b>3. Die Larve:</b> Sie wächst, ist rötlich mit schwarzen Punkten und frisst sehr viele Blätter.',
+  '<b>4. Die Puppe:</b> Die große Larve kriecht <b>in die Erde</b> und verpuppt sich.',
+  '<b>5. Der Kartoffelkäfer:</b> Aus der Puppe schlüpft der fertige Käfer – gelb mit 10 schwarzen Streifen. Er legt wieder Eier. Der Kreis beginnt von vorn.'],
+ draw(i){ const P=[[180,46,'Ei'],[300,118,'Junglarve'],[256,232,'Larve'],[104,232,'Puppe'],[60,118,'Käfer']];
+  const pic=[(x,y)=>leafAt(x,y+4,26,KS.leaf,0)+[-12,-4,4,12].map(d=>`<ellipse cx="${x+d}" cy="${y+2}" rx="3" ry="5" fill="#F2A33A" stroke="#9A5A12" stroke-width=".8"/>`).join(''),
+   (x,y)=>`<path d="M${x-12} ${y} Q${x} ${y-12} ${x+12} ${y}" stroke="#D2604A" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+   (x,y)=>`<path d="M${x-22} ${y+4} Q${x} ${y-22} ${x+22} ${y+4}" stroke="#C8463A" stroke-width="16" fill="none" stroke-linecap="round"/>`+[-12,-4,4,12].map(d=>`<circle cx="${x+d}" cy="${y-6+Math.abs(d)*.35}" r="2.2" fill="#1F1A12"/>`).join(''),
+   (x,y)=>`<rect x="${x-34}" y="${y-6}" width="68" height="26" rx="6" fill="${KS.soil}" opacity=".6"/><ellipse cx="${x}" cy="${y+4}" rx="16" ry="10" fill="#E79A4A" stroke="#8A4A12"/>`,
+   (x,y)=>`<ellipse cx="${x}" cy="${y+4}" rx="15" ry="20" fill="#F2D45C" stroke="#3A2A14" stroke-width="1.5"/>`+[-8,-4,0,4,8].map(d=>`<line x1="${x+d}" y1="${y-12}" x2="${x+d}" y2="${y+20}" stroke="#1F1A12" stroke-width="1.6"/>`).join('')+`<ellipse cx="${x}" cy="${y-18}" rx="8" ry="6" fill="#F0B848" stroke="#3A2A14"/>`];
+  let s=`<text x="180" y="160" font-size="13" text-anchor="middle" fill="var(--muted)">Kartoffelpflanze</text>`+leafAt(166,140,16)+leafAt(194,140,16);
+  for(let k=0;k<5;k++){ const [x,y]=P[k], [x2,y2]=P[(k+1)%5]; const mx=(x+x2)/2+(180-(x+x2)/2)*-.15, my=(y+y2)/2+(160-(y+y2)/2)*-.15;
+   s+=`<path d="M${x+(x2-x)*.28} ${y+(y2-y)*.28} Q${mx} ${my} ${x+(x2-x)*.72} ${y+(y2-y)*.72}" stroke="var(--muted)" stroke-width="2.5" fill="none" marker-end="url(#kz-a)"/>`; }
+  s=`<defs><marker id="kz-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>`+s;
+  P.forEach(([x,y,t],k)=>{ s+=`<circle cx="${x}" cy="${y}" r="40" fill="${k===i?'var(--sun-soft)':'var(--card)'}" stroke="${k===i?'var(--sun)':'var(--line)'}" stroke-width="${k===i?4:2}"/>`+pic[k](x,y-4)+`<text x="${x}" y="${y+56}" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="${k===i?700:400}">${k+1}. ${t}</text>`; });
+  return s; }}),
+staerke: stepSim({vb:'0 0 340 200', w:340, label:'Versuch: Welche Kartoffel hat mehr Stärke?',
+ txt:['<b>Forscherfrage:</b> In welcher Kartoffelsorte ist mehr Stärke – <b>festkochend</b> oder <b>mehligkochend</b>? Zuerst reibt man beide Kartoffeln.',
+  'Man gibt die geriebene Kartoffel mit etwas Wasser in ein Tuch und <b>presst den Saft</b> in ein Glas.',
+  'Man lässt die Gläser eine Weile <b>stehen</b>. Nicht schütteln!',
+  '<b>Beobachtung:</b> Am Boden hat sich eine <b>weiße Masse</b> abgesetzt. Das ist <b>Kartoffelstärke</b>.',
+  '<b>Erklärung:</b> Bei der <b>mehligkochenden</b> Kartoffel ist die weiße Schicht dicker. Sie enthält <b>mehr Stärke</b> als die festkochende.'],
+ draw(i){ const glass=(x,lab,w,cloud)=>`<path d="M${x} 70 L${x+8} 170 L${x+72} 170 L${x+80} 70" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+(i>=1?`<path d="M${x+3} ${i>=1?92:170} L${x+8} 168 L${x+72} 168 L${x+77} 92Z" fill="${cloud&&i===1?'#E8D7B0':'#CFE3F4'}" opacity=".85"/>`:'')+(i>=3?`<rect x="${x+9}" y="${168-w}" width="62" height="${w}" fill="#FFFFFF" stroke="#BBB"/>`:'')+`<text x="${x+40}" y="192" font-size="13" text-anchor="middle" fill="var(--ink)">${lab}</text>`;
+  let s=glass(40,'festkochend',i>=4?7:5,1)+glass(220,'mehligkochend',i>=4?16:12,1);
+  if(i===0) s+=`<text x="170" y="50" font-size="30" text-anchor="middle">🥔 → 🧀</text><text x="170" y="64" font-size="11" text-anchor="middle" fill="var(--muted)">reiben</text>`;
+  if(i===1) s+=`<text x="170" y="50" font-size="13" text-anchor="middle" fill="var(--ink)">Saft auspressen ↓</text>`;
+  if(i===2) s+=`<text x="170" y="50" font-size="22" text-anchor="middle">⏳</text>`;
+  if(i>=3) s+=`<text x="300" y="150" font-size="12" fill="var(--bad)" font-weight="700">Stärke</text><path d="M298 152 L292 158" stroke="var(--bad)"/>`;
+  return s; }}),
+kgesch: stepSim({vb:'0 0 360 130', w:360, label:'Zeitleiste: Geschichte der Kartoffel',
+ txt:['<b>1. Vor vielen tausend Jahren:</b> Die <b>Inkas</b> in <b>Südamerika</b> bauen Kartoffeln auf Feldern im Gebirge an. Sie sind ein wichtiges Nahrungs- und Tauschmittel.',
+  '<b>2. Im 16. Jahrhundert</b> (vor ungefähr 500 Jahren) bringen <b>spanische Seefahrer</b> die Kartoffel nach <b>Europa</b>. Viele Menschen sind misstrauisch – sie kennen die Pflanze nicht, und die Früchte sind giftig.',
+  '<b>3. König Friedrich der Große</b> will, dass in <b>Preußen</b> mehr Kartoffeln angebaut werden. Er erlässt den berühmten <b>Kartoffelbefehl</b>.',
+  '<b>4.</b> Viele Bauern wollen trotzdem nicht. Der König lässt die Felder von <b>Soldaten bewachen</b>. Die Menschen werden neugierig, <b>stehlen die Knollen</b> und bauen sie selbst an.',
+  '<b>Heute:</b> Die Kartoffel ist bei uns eines der wichtigsten Lebensmittel.'],
+ draw(i){ const X=[40,120,200,280,340], E=['⛰️','⛵','👑','💂','🥔'];
+  let s=`<line x1="20" y1="70" x2="350" y2="70" stroke="var(--ink)" stroke-width="3"/>`;
+  X.forEach((x,k)=>{ s+=`<g opacity="${k<=i?1:.25}"><text x="${x}" y="52" font-size="28" text-anchor="middle">${E[k]}</text><circle cx="${x}" cy="70" r="${k===i?9:6}" fill="${k===i?'var(--sun)':'var(--card)'}" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="98" font-size="12" text-anchor="middle" fill="var(--ink)">${['Inkas','Seefahrer','Friedrich','Soldaten','heute'][k]}</text></g>`; });
+  return s; }}),
+schaed:{
+ html:()=>{ const L=[['kk','Kartoffelkäfer'],['kl','Käferlarve'],['bl','Blattlaus'],['sc','Schnecke'],['er','Erdraupe'],['dw','Drahtwurm'],['fm','Feldmaus']];
+  return `<div class="row" style="justify-content:center">${L.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="false">${n}</button>`).join('')}</div>
+  <svg viewBox="0 0 300 220" width="300" role="img" aria-label="Wo frisst der Schädling?"><g data-z="o"><rect x="40" y="6" width="220" height="104" rx="10" fill="transparent" stroke="var(--line)" stroke-dasharray="5 4"/></g><g data-z="u"><rect x="40" y="116" width="220" height="98" rx="10" fill="transparent" stroke="var(--line)" stroke-dasharray="5 4"/></g>
+   <rect x="0" y="112" width="300" height="108" fill="${KS.soil}" opacity=".35"/><line x1="0" y1="112" x2="300" y2="112" stroke="${KS.dirt}" stroke-width="2"/>
+   <path d="M150 150 L150 26" stroke="#2F7A44" stroke-width="6"/>${leafAt(118,48,20,0,-25)}${leafAt(182,40,20,0,25)}${leafAt(120,88,18,0,15)}${leafAt(182,84,18,0,-15)}
+   <path d="M150 150 Q110 160 92 178 M150 150 Q192 160 210 180" stroke="#E8D8B0" stroke-width="3" fill="none"/>${tuber(88,184,20,14)}${tuber(214,186,20,14)}${tuber(150,160,18,13,'#9C7A4E')}
+   <text x="268" y="22" font-size="11" text-anchor="end" fill="var(--muted)">Blätter, Stängel</text><text x="268" y="208" font-size="11" text-anchor="end" fill="var(--muted)">Knollen</text></svg>
+  <div class="simcap" aria-live="polite">Tippe auf einen Schädling. Wo richtet er Schaden an?</div>`; },
+ init(el){ const D={kk:['Kartoffelkäfer','Frisst die <b>Blätter</b> der Kartoffelpflanze – manchmal so viel, dass ein ganzes Feld <b>kahl gefressen</b> ist.','o'],
+   kl:['Kartoffelkäferlarve','Frisst die <b>Blätter</b> der Pflanze – sogar noch mehr als der Käfer.','o'],
+   bl:['Blattlaus','Ernährt sich von <b>Pflanzensaft</b>. Sie zapft die <b>Leitungsbahnen</b> an.','o'],
+   sc:['Schnecke','Frisst <b>Blätter, Stängel und Knollen</b>. Sie hinterlässt <b>Löcher</b> und Höhlungen.','ou'],
+   er:['Erdraupe','Frisst <b>Gänge und Gruben</b> in die Knolle.','u'],
+   dw:['Drahtwurm','Dringt <b>in die Knolle</b> ein und legt <b>kreuz und quer Gänge</b> an.','u'],
+   fm:['Feldmaus','Frisst die <b>Knollen</b> und hinterlässt <b>Fraßlöcher</b>.','u']};
+  const cap=el.querySelector('.simcap');
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ const d=D[b.dataset.k]; el.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+   el.querySelectorAll('[data-z]').forEach(z=>{ const on=d[2].includes(z.dataset.z); const r=z.firstElementChild; r.setAttribute('fill',on?'rgba(192,69,58,.18)':'transparent'); r.setAttribute('stroke',on?'var(--bad)':'var(--line)'); });
+   cap.innerHTML=`<b>${d[0]}</b><br>${d[1]}<br><span class="muted">${d[2]==='o'?'oben: Blätter':d[2]==='u'?'unten: Knolle':'oben und unten'}</span>`; speak(d[0]); }); }
+}
+});
+
 function genQuestions(u, n){ if(!u.gen) return []; const kinds=[].concat(u.gen); const out=[];
   for(let i=0;i<n;i++){ const k=kinds[i%kinds.length]; const g=GEN[k](); const id=`${u.id}-gen-${k}-${g.q.replace(/[^0-9a-zäöü]+/gi,'_')}`;
     const q={id, t:'num', u:u.id, c:g.c, q:g.q, a:g.a, ex:g.ex, exk:g.ex, ko:'계산 연습', gen:true}; QBY[id]=q; out.push(q); }
@@ -1440,7 +1824,10 @@ function evaluate(q,st){
   if(q.t==='match') return {ok:q.pairs.every(([_,r],i)=>st.sel[i]===r), ans:q.pairs.map(([l],i)=>l+' = '+st.sel[i]).join('; ')};
   if(q.t==='cloze') return {ok:st.fill.every((v,i)=>v===q.ans[i]), ans:st.fill.join(', ')};
   if(q.t==='spell') return {ok:st.text.trim()===q.a, ans:st.text.trim()};
-  if(q.t==='num'){ const n=x=>String(x).toLowerCase().replace(/€|ct|cent|euro|\s|rest/g,m=>/rest/.test(m)?'r':'').replace(/\.$/,''); return {ok:n(st.text)===n(q.a), ans:st.text.trim()}; }
+  if(q.t==='num'){ const c=s=>String(s).toLowerCase().replace(/\s/g,'').replace(/\./g,',').replace(/euro/g,'€').replace(/cent/g,'ct').replace(/,$/,''), L=/(km|dm|cm|mm|m)$/;
+    const tu=(c(st.text).match(L)||[])[1], au=(c(q.a).match(L)||[])[1];
+    const n=s=>c(s).replace(L,'').replace(/€|ct|rest/g,m=>m==='rest'?'r':'').replace(/,$/,'');
+    return {ok:!(tu&&au&&tu!==au) && n(st.text)===n(q.a), ans:st.text.trim()}; }
 }
 function correctText(q){
   if(q.t==='mc') return q.o[q.a];

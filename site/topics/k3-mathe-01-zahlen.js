@@ -7,7 +7,6 @@
  "nr": 1,
  "halbjahr": 1,
  "schuljahr": "2026/27",
- "current": true,
  "title": "Zahlen bis 1000 und Körper",
  "ko": "1000까지의 수 · 입체도형 · 1000까지 덧셈뺄셈",
  "period": "2026년 9월 ~ 11월",

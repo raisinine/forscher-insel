@@ -3,7 +3,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 const FAECHER = ['deutsch','mathe','sachunterricht','englisch','religion','ethik','musik','kunst','sport'];
 const OPS = ['nennen','beschreiben','erklaeren','begruenden','vergleichen','muster','sachaufgabe'];
 const FIGS = ['blocks','numberline','solid','iso','net','dots'];
-const GENS = ['einmaleins','plusminus100','stellen','nachbar','plusminus1000','halbdoppel'];
+const GENS = ['einmaleins','plusminus100','stellen','nachbar','plusminus1000','halbdoppel','geld','plus3','minus3','ueberschlag','platzhalter','laengen','laengenkomma'];
 const html = readFileSync('site/index.html', 'utf8');
 [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((m, i) => { new Function(m[1]); console.log(`index.html script ${i}: ok`); });
 globalThis.window = {};
