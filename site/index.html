@@ -11,6 +11,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.lsim [data-p]{cursor:pointer}.lsim [data-p]:focus{outline:none}.lsim [data-p].on>*:not([fill="transparent"]):not([stroke="transparent"]){stroke:var(--bad);stroke-width:3.5}.lsim [data-p]:focus-visible>*:not([fill="transparent"]):not([stroke="transparent"]){stroke:var(--blue)}.lsim .lbl{display:none;pointer-events:none}.lsim.showlbl .lbl{display:inline}
+.dsbrief{background:#FFFDF5;color:#1b2a3a;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;text-align:left;font-size:16px;line-height:1.55;margin:8px auto;max-width:460px}.dsbrief p{margin:4px 0}.dsbrief mark{background:#FFE48A;color:#1b2a3a;border-radius:3px;padding:0 2px;font-weight:700}
 </style>
 <title>Forscher-Insel</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1512,6 +1513,37 @@ schaed:{
   el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ const d=D[b.dataset.k]; el.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));
    el.querySelectorAll('[data-z]').forEach(z=>{ const on=d[2].includes(z.dataset.z); const r=z.firstElementChild; r.setAttribute('fill',on?'rgba(192,69,58,.18)':'transparent'); r.setAttribute('stroke',on?'var(--bad)':'var(--line)'); });
    cap.innerHTML=`<b>${d[0]}</b><br>${d[1]}<br><span class="muted">${d[2]==='o'?'oben: Blätter':d[2]==='u'?'unten: Knolle':'oben und unten'}</span>`; speak(d[0]); }); }
+}
+});
+
+/* ---------- Deutsch 2: Einen Brief schreiben ---------- */
+Object.assign(SIM, {
+briefbau: labelSim({vb:'0 0 430 430', w:430, label:'Ein Brief mit allen Teilen',
+ svg:`<rect x="8" y="8" width="292" height="414" rx="6" fill="#FFFDF5" stroke="var(--line)" stroke-width="2"/>
+  ${[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(k=>`<line x1="22" y1="${70+k*21}" x2="288" y2="${70+k*21}" stroke="#E8E2CF" stroke-width="1"/>`).join('')}
+  <g data-p="ort"><rect x="150" y="18" width="142" height="30" fill="transparent"/><text x="288" y="38" font-size="13" text-anchor="end" fill="#1b2a3a">Karlsruhe, 14.12.2026</text></g>
+  <g data-p="anrede"><rect x="16" y="58" width="150" height="26" fill="transparent"/><text x="22" y="76" font-size="14" fill="#1b2a3a">Liebe Oma<tspan fill="#C0453A" font-weight="700">,</tspan></text></g>
+  <g data-p="einl"><rect x="16" y="96" width="278" height="42" fill="transparent"/><text font-size="13" fill="#1b2a3a"><tspan x="22" y="112"><tspan fill="#C0453A" font-weight="700">v</tspan>ielen Dank für deinen Brief!</tspan><tspan x="22" y="132">Ich habe mich sehr gefreut.</tspan></text></g>
+  <g data-p="haupt"><rect x="16" y="146" width="278" height="110" fill="transparent"/><text font-size="13" fill="#1b2a3a"><tspan x="22" y="164">Gestern haben Papa und ich Plätzchen</tspan><tspan x="22" y="184">gebacken. Sie sind ein bisschen</tspan><tspan x="22" y="204">schwarz geworden, aber lecker!</tspan><tspan x="22" y="224">Backst du auch Plätzchen?</tspan><tspan x="22" y="244">Wie geht es deiner Katze?</tspan></text></g>
+  <g data-p="schluss"><rect x="16" y="264" width="278" height="44" fill="transparent"/><text font-size="13" fill="#1b2a3a"><tspan x="22" y="282">Ich hoffe, wir sehen uns bald.</tspan><tspan x="22" y="302">Schreib mir bitte zurück!</tspan></text></g>
+  <g data-p="gruss"><rect x="16" y="326" width="150" height="26" fill="transparent"/><text x="22" y="344" font-size="14" fill="#1b2a3a">Liebe Grüße</text></g>
+  <g data-p="unterschrift"><rect x="16" y="356" width="150" height="30" fill="transparent"/><text x="22" y="376" font-size="16" fill="#1D55C4" font-style="italic">deine Mia</text></g>`,
+ lbl:[[312,36,'1 Ort, Datum','start',292,32],[312,76,'2 Anrede','start',110,72],[312,118,'3 Einleitung','start',260,116],[312,200,'4 Hauptteil','start',280,196],[312,288,'5 Schlusssatz','start',250,286],[312,344,'6 Gruß','start',110,340],[312,376,'7 Unterschrift','start',110,372]],
+ parts:[{id:'ort',n:'Ort und Datum',info:'Steht <b>rechts oben</b>. Zum Beispiel: Karlsruhe, 14.12.2026'},
+  {id:'anrede',n:'Anrede',info:'Vertraut: <b>Liebe</b> Oma, <b>Lieber</b> Opa, <b>Hallo</b> Tom. Höflich: <b>Sehr geehrte</b> Frau …, <b>Liebe Frau</b> … <br><b>Nach der Anrede kommt ein Komma!</b>'},
+  {id:'einl',n:'Einleitungssatz',info:'Ein oder zwei Sätze zum Anfang. <b>Nach dem Komma klein weiterschreiben!</b> (vielen Dank …, wie geht es dir? …)'},
+  {id:'haupt',n:'Hauptteil',info:'Erzähle <b>ausführlich</b> von dir. Stelle <b>Fragen</b>. Wenn du auf einen Brief antwortest, gehe auf ihn ein.'},
+  {id:'schluss',n:'Schlusssatz',info:'Zum Beispiel: „Ich hoffe, wir sehen uns bald.“ oder „Ich freue mich auf deine Antwort.“'},
+  {id:'gruss',n:'Gruß',info:'Liebe Grüße, Viele Grüße, Herzliche Grüße, Bis bald … <b>Nach dem Gruß kommt KEIN Komma!</b>'},
+  {id:'unterschrift',n:'Unterschrift',info:'Dein Name – vertraut oft mit „dein“ (Junge) oder „deine“ (Mädchen): dein Luca, deine Mia.'}]}),
+dusie:{
+ html:()=>`<div class="row" style="justify-content:center"><button class="chip" data-w="du" aria-pressed="true">an Ben (Freund)</button><button class="chip" data-w="sie" aria-pressed="false">an Herrn Wagner (Lehrer)</button></div>
+  <div class="dsbrief" data-t></div><div class="simcap" aria-live="polite"></div>`,
+ init(el){ const T={du:['Lieber Ben,','dir','deinen','Hast','du','dich','du','deine','deine','dein'],sie:['Lieber Herr Wagner,','Ihnen','Ihren','Haben','Sie','Sie','Sie','Ihre','Ihre','Ihre']};
+  const show=w=>{ const t=T[w], h=s=>`<mark>${s}</mark>`;
+   el.querySelector('[data-t]').innerHTML=`<p>${t[0]}</p><p>wie geht es ${h(t[1])}? Vielen Dank für ${h(t[2])} Brief. ${t[3]} ${h(t[4])} am Samstag Zeit? Ich möchte ${h(t[5])} zu unserem Fest einladen. ${w==='du'?'Kannst':'Können'} ${h(t[6])} mir ${h(t[7])} Telefonnummer schicken?</p><p>Ich freue mich auf ${h(t[8])} Antwort.</p><p>Viele Grüße<br>${h(t[9])} Mia</p>`;
+   el.querySelector('.simcap').innerHTML=w==='du'?'<b>Vertraut</b> (Familie, Freunde, Kinder): du – dir – dich – dein/deine.':'<b>Höflich</b> (Lehrerin, Bürgermeisterin, Erwachsene, die man nicht gut kennt): Sie – Ihnen – Ihr/Ihre. <b>Immer groß!</b> Auch das Verb ändert sich: hast du → haben Sie.'; };
+  el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ el.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b)); show(b.dataset.w); }); show('du'); }
 }
 });
 
